@@ -1,0 +1,6 @@
+id=joyose_unleash
+name=小米温控
+version=1.2.2
+versionCode=122
+author=Yxlan-yu
+description=通用小米温控云控管理模块，支持默认、均衡、性能三种模式
