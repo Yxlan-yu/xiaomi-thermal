@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+  <title>小米温控</title>
+  <link rel="stylesheet" href="style.css?v=121" />
+</head>
+<body>
+  <div class="page">
+    <section class="section">
+      <div class="section-title">
+        <span>运行模式</span>
+        <span class="section-side" id="modeSideText">未同步</span>
+      </div>
+
+      <div class="status-strip" id="statusStrip">
+        <span class="dot" id="apiDot"></span>
+        <span id="apiText">正在检测 KernelSU API…</span>
+      </div>
+
+      <div class="mode-grid" id="modeGrid">
+        <button type="button" class="mode-card" data-mode="default">
+          <span class="mode-name">默认模式</span>
+          <span class="mode-desc">官方温控，完整还原</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="balanced">
+          <span class="mode-name">均衡模式</span>
+          <span class="mode-desc">只解除游戏限制</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="performance">
+          <span class="mode-name">性能模式</span>
+          <span class="mode-desc">解除全部云控限制</span>
+        </button>
+      </div>
+      <p class="hint">性能模式会增加发热与耗电。模块不会自动修改 vendor 温控文件。</p>
+    </section>
+
+    <section class="section">
+      <details class="drawer">
+        <summary>
+          <span>常用开关</span>
+          <span class="badge soft">7 项</span>
+        </summary>
+        <div class="card list compact">
+          <label class="row compact">
+            <span class="row-text"><b>解除游戏帧率锁</b></span>
+            <input type="checkbox" id="unlockFps" class="switch" />
+          </label>
+          <label class="row compact">
+            <span class="row-text"><b>解除温度降帧表</b></span>
+            <input type="checkbox" id="clearDynamicFps" class="switch" />
+          </label>
+          <label class="row compact">
+            <span class="row-text"><b>关闭自动帧率控制</b></span>
+            <input type="checkbox" id="disableQFPS" class="switch" />
+          </label>
+          <label class="row compact">
+            <span class="row-text"><b>放宽 TGAME 阈值</b></span>
+            <input type="checkbox" id="relaxTgameThresh" class="switch" />
+          </label>
+          <label class="row compact">
+            <span class="row-text"><b>冻结云控下发</b></span>
+            <input type="checkbox" id="freezeCloud" class="switch" />
+          </label>
+          <label class="row compact">
+            <span class="row-text"><b>关闭监控与日志采集</b></span>
+            <input type="checkbox" id="telemetryOff" class="switch" />
+          </label>
+          <label class="row compact">
+            <span class="row-text"><b>关闭游戏资源预下载</b></span>
+            <input type="checkbox" id="predownloadOff" class="switch" />
+          </label>
+        </div>
+      </details>
+    </section>
+
+    <section class="section">
+      <details class="drawer">
+        <summary>
+          <span>高级设置</span>
+          <span class="badge">谨慎修改 · 暂未开放</span>
+        </summary>
+        <div class="card list compact muted">
+          <div class="row compact"><span class="row-text"><b>后台冻结</b></span><span class="state">未开放</span></div>
+          <div class="row compact"><span class="row-text"><b>QSync 显示同步</b></span><span class="state">未开放</span></div>
+          <div class="row compact"><span class="row-text"><b>migt 大核基线</b></span><span class="state">未开放</span></div>
+          <div class="row compact"><span class="row-text"><b>GPU Tuner 高性能</b></span><span class="state">未开放</span></div>
+          <div class="row compact"><span class="row-text"><b>渲染分辨率缩放</b></span><span class="state">未开放</span></div>
+          <div class="row compact"><span class="row-text"><b>Novatek 驱动参数</b></span><span class="state">未开放</span></div>
+          <div class="row compact"><span class="row-text"><b>Vendor 温控覆盖</b></span><span class="state">未开放</span></div>
+          <div class="row compact"><span class="row-text"><b>自定义字段编辑</b></span><span class="state">未开放</span></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="section actions">
+      <button type="button" class="btn primary" id="applyBtn">应用当前设置</button>
+      <button type="button" class="btn" id="restoreBtn">恢复默认</button>
+      <button type="button" class="btn" id="restartBtn">重启 Joyose</button>
+      <button type="button" class="btn" id="logBtn">查看日志</button>
+    </section>
+
+    <section class="section">
+      <div class="card feedback">
+        <div class="feedback-title">操作反馈</div>
+        <div class="feedback-body" id="feedbackBody">尚未操作。</div>
+      </div>
+    </section>
+
+    <pre class="log" id="logBox" hidden></pre>
+
+    <footer>
+      <span>小米温控 · 通用适配 · 运行时探测机型与字段</span>
+    </footer>
+  </div>
+
+  <script src="kernelsu.js?v=121"></script>
+  <script src="app.js?v=121"></script>
+</body>
+</html>
