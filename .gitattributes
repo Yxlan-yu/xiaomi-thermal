@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.zip binary
+tools/sqlite3_arm binary
+tools/sqlite3_arm64 binary
