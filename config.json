@@ -1,0 +1,20 @@
+{
+  "mode": "default",
+  "unlockFps": false,
+  "clearDynamicFps": false,
+  "disableQFPS": false,
+  "relaxTgameThresh": false,
+  "freezeCloud": false,
+  "telemetryOff": false,
+  "predownloadOff": false,
+  "vendorThermalOverlay": false,
+  "advanced": {
+    "backgroundFreezeOff": false,
+    "qsyncOn": false,
+    "migtBoost": false,
+    "gpuTunerHigh": false,
+    "resolutionScale": false,
+    "novatekParams": false,
+    "customFields": []
+  }
+}
